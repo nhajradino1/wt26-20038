@@ -25,4 +25,3 @@ a zatim GET /ponude/:id.
   tako da se ne preklapa sa /ponude/:id.
 - Ili ogranicavanje :id parametra samo na cifre (npr. /ponude/:id(\d+)), pa se
   rijec "izvjestaj" ne tretira kao identifikator ponude.
-```[cite: 5, 8]
