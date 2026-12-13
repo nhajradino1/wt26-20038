@@ -1,0 +1,28 @@
+IZVJESTAJ - ZADATAK 2 (GET /ponude/izvjestaj i GET /ponude/:id)
+
+1. Zasto Express moze protumaciti "izvjestaj" kao :id:
+Express evaluira rute redoslijedom kojim su registrovane i pokrece prvu rutu
+koja odgovara zahtjevu. Parametar :id hvata bilo koji segment na tom mjestu.
+Ako je /ponude/:id definisan prije /ponude/izvjestaj, zahtjev GET /ponude/izvjestaj
+moze uci u /ponude/:id pri cemu req.params.id postaje "izvjestaj". Tada
+parseInt("izvjestaj", 10) daje NaN, ponuda se ne nalazi i server vraca 404
+umjesto izvjestaja.
+
+2. Testiranje pristupa ruti /ponude/izvjestaj:
+- Sa /ponude/izvjestaj prije /ponude/:id: GET /ponude/izvjestaj vraca 200 OK
+  i JSON sa ukupnim brojem ponuda (4) i ukupnom vrijednoscu (2150).
+- Sa /ponude/:id prije /ponude/izvjestaj: GET /ponude/izvjestaj bi pogodio
+  rutu za pojedinacnu ponudu i vratio 404 ({ "greska": "Ponuda nije pronadjena." }).
+
+3. Implementirano rjesenje:
+Definisana je tacna redoslijedna registracija ruta: prvo GET /ponude/izvjestaj,
+a zatim GET /ponude/:id.
+- GET /ponude/izvjestaj vraca ukupan broj ponuda i njihovu ukupnu vrijednost.
+- GET /ponude/:id i dalje vraca trazenu ponudu (200) ili 404 ako ponuda ne postoji.
+
+4. Drugi moguci pristup:
+- Promjena putanje za izvjestaj (npr. GET /ponude-izvjestaj ili GET /izvjestaj/ponude)
+  tako da se ne preklapa sa /ponude/:id.
+- Ili ogranicavanje :id parametra samo na cifre (npr. /ponude/:id(\d+)), pa se
+  rijec "izvjestaj" ne tretira kao identifikator ponude.
+```[cite: 5, 8]
