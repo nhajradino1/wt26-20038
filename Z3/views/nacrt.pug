@@ -1,0 +1,32 @@
+doctype html
+html(lang="bs")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Nacrt prijedloga aktivnosti
+    link(rel="stylesheet", href="/stil.css")
+  body
+    h1 Kreiranje nacrta prijedloga aktivnosti
+
+    form#nacrtForma
+      div.polje
+        label(for="naslov") Naslov aktivnosti:
+        input#naslov(type="text", name="naslov", placeholder="Unesite naslov...")
+
+      div.polje
+        label(for="opis") Kratak opis:
+        textarea#opis(name="opis", placeholder="Unesite kratak opis aktivnosti...")
+
+      div.polje
+        label(for="kategorija") Kategorija aktivnosti:
+        select#kategorija(name="kategorija")
+          each kat in kategorije
+            option(value=kat) #{kat}
+
+      div.akcije
+        button#sacuvajBtn(type="button") Sačuvaj
+        button#obrisiBtn(type="button") Obriši nacrt
+
+    div#poruka.info Učitavanje stanja nacrta...
+
+    script(src="/nacrt.js")

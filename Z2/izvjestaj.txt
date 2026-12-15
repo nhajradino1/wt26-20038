@@ -1,0 +1,19 @@
+Kratki izvjestaj — LV8 (Zadatak 2: Primjeri 1 i 2)
+
+U okviru laboratorijske vjezbe 8 (PUG, AJAX sesije) poslozeni su, pokrenuti i testirani Primjer 1 i Primjer 2, igrice pogadjanja slucajnog broja od 1 do 100 sa ukupno 10 pokusaja i cuvanjem stanja u sesiji putem paketa express-session.
+
+1. Primjer 1 (PUG template engine i klasicni POST zahtjevi bez AJAX-a)
+- Server (primjer1.js) koristi Express, express-session i body-parser, a za prikaz stranice renderuje sablon views/pogodiBroj.pug.
+- Prvim GET / zahtjevom generise se slucajni broj (1-100) i postavlja 10 pokusaja u req.session.
+- Svaki validan POST / zahtjev smanjuje broj preostalih pokusaja, provjerava unos (cijeli broj 1-100) i ispisuje odgovarajucu poruku ("Broj je veci!", "Broj je manji!", "Pogodak!" ili "Game over!").
+- Osvjezavanje stranice tokom aktivne igre ne prekida igru niti resetuje pokusaje, dok se nakon zavrsetka igre novi GET / zahtjev ("Nova igra") pokrece sa 10 pokusaja.
+- Tajni broj se cuva na serveru u sesiji i nije vidljiv u klijentskom kodu u developer konzoli.
+
+2. Primjer 2 (AJAX komunikacija sa XMLHttpRequest i JSON odgovorima)
+- Server (primjer2.js) servira staticki pogodiBroj.html iz public foldera i obradjuje asinhrone POST / zahtjeve sa JSON podacima.
+- Pri ucitavanju stranice automatski se salje AJAX zahtjev sa pokusaj: null cime se pokrece nova igra (10 pokusaja).
+- Slanje pokusaja azurira samo poruku i broj preostalih pokusaja bez ponovnog ucitavanja cijele stranice, a nakon zavrsetka igre ("Pogodak!" ili "Game over!") input i dugme za slanje se onemogucavaju dok se ne klikne "Nova igra".
+- U Developer Tools (Network tab) vidljivi su POST / zahtjevi i JSON odgovori servera (poruka, broj_pokusaja, zavrsena).
+
+3. Zakljucak i repozitorij
+- Oba primjera su uspjesno pokrenuta i testirana u lokalnom okruzenju (http://localhost:3000), a kod i screenshots pokretanja (ukljucujuci zahtjeve i odgovore iz Developer Tools-a) pripremljeni su za postavljanje na GitHub repozitorij.
