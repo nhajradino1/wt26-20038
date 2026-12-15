@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  cursor: pointer;
+  border: 1px solid #888;
+  background: #f0f0f0;
+}
+
+.tab-btn.active {
+  background: #333;
+  color: #fff;
+  border-color: #333;
+}
+
+#sadrzaj {
+  border: 1px solid #888;
+  padding: 16px;
+  min-height: 100px;
+  background: #fafafa;
+}
