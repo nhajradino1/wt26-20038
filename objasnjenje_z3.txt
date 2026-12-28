@@ -1,0 +1,24 @@
+Zadatak 3 - Model Oprema i prelazi stanja (Sequelize)
+
+U ovom zadatku sam napravio model Oprema u bazi wt_lv10 koji prati naziv i trenutno stanje opreme.
+
+Definisao sam tri moguca stanja:
+- dostupna
+- zauzeta
+- naServisu
+
+Pomocu Sequelize validacije isIn ogranicio sam da kolona stanje moze primiti iskljucivo jednu od ove tri vrijednosti. Kod pokretanja servera ubacuju se tri testna zapisa (po jedan u svakom stanju): Projektor Epson (dostupna), Osciloskop Rigol (zauzeta) i 3D printer Prusa (naServisu).
+
+Prije same implementacije definisao sam pravila prelaza:
+Dozvoljeni prelazi:
+- dostupna -> zauzeta ili naServisu
+- zauzeta -> dostupna ili naServisu
+- naServisu -> dostupna
+
+Zabranjeni prelazi:
+- naServisu -> zauzeta (oprema sa servisa prvo mora biti oznacena kao dostupna)
+- prelazak iz nekog stanja u to isto stanje
+
+Implementirao sam rute:
+1. GET /oprema - pomocna ruta za pregled sve opreme.
+2. PUT /oprema/:id/stanje - prima novoStanje u JSON tijelu, provjerava validnost ID-a i stanja (400), da li oprema postoji (404), i na kraju provjerava da li je prelaz iz trenutnog u novo stanje dozvoljen. Ako nije, vraca 409 Conflict. Ako jeste, mijenja stanje i cuva promjenu u bazi preko oprema.save().

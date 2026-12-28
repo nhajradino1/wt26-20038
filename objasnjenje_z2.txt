@@ -1,0 +1,23 @@
+Zadatak 2 - Javni pregled prijava (Sequelize)
+
+U ovom zadatku sam napravio Express aplikaciju za javni pregled prijava iz baze podataka wt_lv10.
+
+Model Prijava odgovara tabeli prijave i sadrzi cetiri kolone:
+- id (primarni kljuc, autoIncrement)
+- naziv (obavezan string)
+- kontakt (obavezan string)
+- internaNapomena (duzi tekst, moze biti null)
+
+Prilikom pokretanja servera tabela se sinhronizuje i popunjava sa tri testne prijave.
+
+Posto kontakt i internaNapomena nisu za javnost, ogranicio sam podatke vec u samom upitu prema bazi koristeci attributes: ['id', 'naziv']. Na taj nacin se povjerljive kolone uopste ne citaju iz baze i ne salju klijentu.
+
+Implementirao sam tri rute:
+1. GET /prijave - vraca JSON listu svih prijava sortiranih po id-u, samo sa poljima id i naziv.
+2. GET /prijave/:id - vraca pojedinacnu prijavu (opet samo id i naziv), ili status 404 ako prijava ne postoji.
+3. GET / - salje jednostavnu HTML stranicu prijave.html.
+
+U prijave.html se preko fetch('/prijave') povlace podaci i prikazuju u tabeli koristeci textContent kako bi se izbjeglo tumacenje teksta kao HTML koda.
+
+Zasto CSS nije dovoljan:
+Skrivanje osjetljivih polja preko CSS-a (npr. display: none) nije nikakva zastita jer ti podaci i dalje putuju kroz mrezu i mogu se vidjeti u DevTools-u ili preko Postmana. Zato ih je bitno iskljuciti jos u SQL/Sequelize upitu na serveru.

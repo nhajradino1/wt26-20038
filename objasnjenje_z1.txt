@@ -1,0 +1,16 @@
+Zadatak 1 - Pregled i izdavanje artikala (Sequelize)
+
+U ovom zadatku sam napravio Express aplikaciju koja koristi Sequelize ORM za rad sa MySQL bazom (wt_lv10). Konekciju na bazu sam izdvojio u poseban fajl db.js tako da je mogu koristiti i ostali zadaci bez ponavljanja istog koda.
+
+Model Artikal predstavlja tabelu artikli i ima tri kolone:
+- id (primarni kljuc, autoIncrement)
+- naziv (obavezan string)
+- kolicina (cijeli broj, default 0, uz validaciju min: 0 da ne moze otici u minus)
+
+Prilikom pokretanja servera (sequelize.sync({ force: true })) tabela se ponovo kreira i ubacuju se cetiri testna artikla: Tastatura (10), Mis (5), Monitor (2) i Web kamera (0).
+
+Implementirao sam dvije rute:
+1. GET /artikli/:id - provjerava da li je id pozitivan cijeli broj i preko findByPk vraca trenutne podatke o artiklu (ili 404 ako ne postoji).
+2. POST /izdaj - prima id i kolicinu iz JSON tijela zahtjeva. Prvo provjerava da su oba broja pozitivni cijeli brojevi (400 ako nisu), zatim da li artikal postoji (404 ako ne postoji).
+
+Za samo umanjenje kolicine koristio sam atomski update upit sa uslovom kolicina >= trazenaKolicina (Op.gte). To znaci da ni kod dva istovremena zahtjeva kolicina u bazi ne moze postati negativna. Ako nijedan red nije azuriran, server vraca status 409 (nedovoljno zaliha). Ako jeste, ponovo ucitava artikal iz baze i salje potvrdu.

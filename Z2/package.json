@@ -1,0 +1,14 @@
+{
+  "name": "wt-lv10-z2",
+  "version": "1.0.0",
+  "description": "Laboratorijska vjezba 10 - Zadatak 2",
+  "main": "zadatak2.js",
+  "scripts": {
+    "start": "node zadatak2.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7",
+    "sequelize": "^6.37.3"
+  }
+}

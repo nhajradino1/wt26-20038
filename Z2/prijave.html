@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Javni pregled prijava</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; width: 400px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Javni pregled prijava</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-tijelo"></tbody>
+    </table>
+
+    <script>
+        fetch('/prijave')
+            .then(res => res.json())
+            .then(podaci => {
+                const tbody = document.getElementById('tabela-tijelo');
+                podaci.forEach(p => {
+                    const tr = document.createElement('tr');
+                    const tdId = document.createElement('td');
+                    tdId.textContent = p.id;
+                    const tdNaziv = document.createElement('td');
+                    tdNaziv.textContent = p.naziv;
+                    tr.appendChild(tdId);
+                    tr.appendChild(tdNaziv);
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => console.error('Greška:', err));
+    </script>
+</body>
+</html>
